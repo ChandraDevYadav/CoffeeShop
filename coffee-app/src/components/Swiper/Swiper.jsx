@@ -81,11 +81,11 @@ const swiperData = [
   },
 ];
 
-export default () => {
+const FeaturedSwiper = () => {
   return (
     <div className="mt-4 border-t border-gray-300 pt-8 md:mt-16 ">
       <div className="flex justify-center items-center gap-3">
-        <img src="./cb.png" alt="" className="w-6 h-6" />
+        <img src="/cb.png" alt="" className="w-6 h-6" />
         <p className="text-[18px] md:text-[22px] font-semibold text-[#3f271e] font-caudex">
           OUR ONLINE SHOP
         </p>
@@ -148,7 +148,7 @@ export default () => {
       </Swiper>
       <div className="relative">
         <img
-          src="./an-img-04.png"
+          src="/an-img-04.png"
           alt=""
           className="absolute animate-bounce bottom-[30rem]"
         />
@@ -156,3 +156,5 @@ export default () => {
     </div>
   );
 };
+
+export default FeaturedSwiper;

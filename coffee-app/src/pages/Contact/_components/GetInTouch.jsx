@@ -1,4 +1,3 @@
-import React from "react";
 import { FaClock, FaEnvelopeOpen, FaMap } from "react-icons/fa";
 import GetInForm from "./GetInForm";
 

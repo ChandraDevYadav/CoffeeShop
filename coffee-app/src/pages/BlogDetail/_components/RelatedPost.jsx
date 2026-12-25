@@ -1,4 +1,3 @@
-import React from "react";
 
 const RelatedPost = () => {
   return (
@@ -6,7 +5,7 @@ const RelatedPost = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <div className="border border-gray-300 shadow-sm">
-            <img src="./inner_b2.jpg" alt="" className="w-full h-auto" />
+            <img src="/inner_b2.jpg" alt="" className="w-full h-auto" />
             <p className="pl-4 pr-4 py-4 md:py-6 font-semibold text-xl md:text-2xl lg:text-3xl font-caudex">
               Auis nostrud exercita ullamco laboris nisi ut
             </p>
@@ -18,7 +17,7 @@ const RelatedPost = () => {
         </div>
         <div>
           <div className="border border-gray-300 shadow-sm">
-            <img src="./inner_b3.jpg" alt="" className="w-full h-auto" />
+            <img src="/inner_b3.jpg" alt="" className="w-full h-auto" />
             <p className="pl-4 pr-4 py-4 md:py-6 font-semibold text-xl md:text-2xl lg:text-3xl font-caudex">
               Excepteur sint occaecat cupidatat non proident
             </p>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import { api as axios } from "../../../api/client.js";
 
 const GetInForm = () => {
   const [formData, setFormData] = useState({
@@ -18,10 +18,10 @@ const GetInForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:5000/api/messages/send", formData);
+      await axios.post("/api/messages/send", formData);
       setStatus("Message sent successfully!");
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
-    } catch (err) {
+    } catch {
       setStatus("Failed to send message.");
     }
   };

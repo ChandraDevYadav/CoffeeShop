@@ -1,4 +1,3 @@
-import React from "react";
 
 const ProductDetail = () => {
   return (
@@ -23,7 +22,7 @@ const ProductDetail = () => {
           It is a long established fact that a reader will be distracted by the
           readable content of a page when looking at its layout. The point of
           using Lorem Ipsum is that it has a more-or-less normal distribution of
-          letters, as opposed to using 'Content here, content here', making it
+          letters, as opposed to using &apos;Content here, content here&apos;, making it
           look like readable English.
         </p>
 
@@ -44,11 +43,11 @@ const ProductDetail = () => {
 
         {/* Social Media Icons */}
         <div className="flex gap-3 sm:gap-5 my-8 sm:my-12">
-          <img src="./facebook.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="Facebook" />
-          <img src="./instagram.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="Instagram" />
-          <img src="./twitter.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="Twitter" />
-          <img src="./linkedin.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="LinkedIn" />
-          <img src="./youtube.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="YouTube" />
+          <img src="/facebook.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="Facebook" />
+          <img src="/instagram.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="Instagram" />
+          <img src="/twitter.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="Twitter" />
+          <img src="/linkedin.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="LinkedIn" />
+          <img src="/youtube.png" className="w-6 sm:w-8 h-6 sm:h-8" alt="YouTube" />
         </div>
       </div>
     </div>

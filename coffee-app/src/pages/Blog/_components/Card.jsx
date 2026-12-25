@@ -1,11 +1,10 @@
-import React from "react";
 
 const Card = () => {
   return (
     <div className="grid grid-cols-1">
       <div className="">
         <div className="border-2 border-gray-100 shadow-lg mt-12">
-          <img src="./inner_b1.jpg" alt="" className="" />
+          <img src="/inner_b1.jpg" alt="" className="" />
           <div className="relative">
           <button className="bg-[#3f271e] text-white font-medium text-md px-8 py-2 absolute -bottom-5 ml-5">24th March 2024</button>
           </div>

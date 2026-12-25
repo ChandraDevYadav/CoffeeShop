@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import axios from 'axios';
+import { useState } from "react";
+import { api as axios } from "../../api/client.js";
+import FilePreviews from "../Reusable/FilePreviews";
 
-const BlogForm = () => {
+const BlogForm = ({ onBlogAdded }) => {
     const [form, setForm] = useState({
         title: '',
         description: '',
@@ -12,7 +13,6 @@ const BlogForm = () => {
     });
 
     const [images, setImages] = useState([]);
-    const [imagePreviews, setImagePreviews] = useState([]);
     const [userImage, setUserImage] = useState(null);
     const [success, setSuccess] = useState(false);
 
@@ -24,8 +24,6 @@ const BlogForm = () => {
         const files = Array.from(e.target.files);
         setImages(files);
 
-        const previews = files.map((file) => URL.createObjectURL(file));
-        setImagePreviews(previews);
     };
 
     const handleUserImageChange = (e) => {
@@ -53,8 +51,9 @@ const BlogForm = () => {
         formData.append('userImage', userImage);
 
         try {
-            await axios.post('http://localhost:5000/api/blogs', formData);
+            await axios.post('/api/blogs', formData);
             setSuccess(true);
+            onBlogAdded?.();
             setForm({
                 title: '',
                 description: '',
@@ -64,7 +63,6 @@ const BlogForm = () => {
                 tags: '',
             });
             setImages([]);
-            setImagePreviews([]);
             setUserImage(null);
         } catch (error) {
             console.error('Error creating blog:', error);
@@ -86,34 +84,12 @@ const BlogForm = () => {
                 <input name="tags" value={form.tags} onChange={handleChange} placeholder="Tags (comma separated)" className="w-full px-4 py-2 border rounded" />
 
                 <div className="flex flex-col gap-3">
-                    {/* Image Previews */}
-                    {imagePreviews.length > 0 && (
-                        <div className="mb-4 flex flex-wrap gap-4">
-                            {imagePreviews.map((src, index) => (
-                                <img
-                                    key={index}
-                                    src={src}
-                                    alt={`Preview ${index}`}
-                                    className="w-24 h-24 object-cover rounded border"
-                                />
-                            ))}
-                        </div>
-                    )}
-
                     <label className="text-sm">Blog Images</label>
                     <input type="file" multiple onChange={handleImageChange} className="w-full" required />
-                    {userImage && (
-                        <div className="mb-4">
-                            <p className="text-sm">Author Image Preview:</p>
-                            <img
-                                src={URL.createObjectURL(userImage)}
-                                alt="Author Preview"
-                                className="w-24 h-24 object-cover rounded-full border"
-                            />
-                        </div>
-                    )}
+                    <FilePreviews files={images} label="Blog image preview" />
                     <label className="text-sm">Author Image</label>
                     <input type="file" onChange={handleUserImageChange} className="w-full" required />
+                    <FilePreviews files={userImage} label="Author image preview" />
                 </div>
 
                 <button type="submit" className="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded hover:bg-blue-700 transition">

@@ -5,7 +5,7 @@ import BlogList from '../../components/Blog/BlogList';
 const BlogsPage = () => {
     const [refresh, setRefresh] = React.useState(false);
 
-    const triggerRefresh = () => setRefresh(!refresh);
+    const triggerRefresh = () => setRefresh((previous) => !previous);
 
     return (
         <div className="max-w-6xl mx-auto px-4 py-8">

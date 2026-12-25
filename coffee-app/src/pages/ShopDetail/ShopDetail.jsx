@@ -1,4 +1,3 @@
-import React from 'react'
 import ImageGallery from './_components/ImageGallery'
 import ProductTab from './_components/ProductTab'
 import { Link } from 'react-router-dom'
@@ -6,7 +5,7 @@ import { Link } from 'react-router-dom'
 const ShopDetail = () => {
   return (
     <div>
-      <div className="bg-[url('./bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[400px]">
+      <div className="bg-[url('/bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[400px]">
         <div className='justify-center items-center'>
           <div>
             <h1 className='text-center text-7xl text-white font-semibold'>Shop Details</h1>

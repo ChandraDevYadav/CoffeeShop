@@ -1,4 +1,3 @@
-import React from "react";
 
 const WeOffer = () => {
   return (
@@ -6,7 +5,7 @@ const WeOffer = () => {
       <div className="bg-[#3f271e] pb-12">
         <div className="px-4 sm:px-8 md:pl-28 md:pr-12 pt-20">
           <div className="flex items-center gap-3">
-            <img src="./coffee-bean (1).png" alt="" className="w-6 h-6" />
+            <img src="/coffee-bean (1).png" alt="" className="w-6 h-6" />
             <p className="text-[18px] sm:text-[22px] text-white font-semibold font-caudex">
               COFFEE WE USE
             </p>
@@ -68,7 +67,7 @@ const WeOffer = () => {
         </div>
         <div className="relative">
           <img
-            src="./an-img-05.png"
+            src="/an-img-05.png"
             alt=""
             className="absolute animate-bounce bottom-36 w-32 md:w-48"
           />
@@ -76,7 +75,7 @@ const WeOffer = () => {
       </div>
       <div>
         <div className="h-full">
-          <img src="./skills-img.png" alt="" className="h-full object-cover" />
+          <img src="/skills-img.png" alt="" className="h-full object-cover" />
         </div>
       </div>
     </div>

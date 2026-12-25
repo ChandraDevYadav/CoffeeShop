@@ -1,31 +1,21 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import ServicePage from './_components/ServicePage'
-import Contact from '../Contact/Contact'
-import TestimonialPage from '../../components/TestimonialPage/TestimonialPage'
-import NewsLetter from '../../components/NewsLetter/NewsLetter'
-import ContactUs from '../../components/ContactUs/ContactUs'
+import { Link } from "react-router-dom";
+import { FaArrowRight } from "react-icons/fa6";
+import PageIntro from "../../components/Public/PageIntro";
+import ExploreCards from "../../components/Public/ExploreCards";
+import { services } from "./services";
 
-const Service = () => {
-  return (
-    <div>
-      <div className="bg-[url('./bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[400px]">
-        <div className='justify-center items-center'>
-          <div>
-            <h1 className='text-center text-7xl text-white font-bold'>Service</h1>
-            <div className='flex gap-3 justify-center items-center mt-8'>
-            <Link to='/' className='text-md font-bold text-white'>Home</Link>
-            <p className='text-md font-bold text-gray-300 border-l-2 pl-5'>Service</p>
-            </div>
-          </div>
-        </div>
-    </div>
-    <ServicePage/>
-    <ContactUs/>
-    <TestimonialPage/>
-    <NewsLetter/>
-    </div>
-  )
-}
+const Service = () => <main className="editorial-page">
+  <PageIntro eyebrow="Explore Sip Coffee" title="Café services">Plan your visit, explore the menu and find help with your order.</PageIntro>
+  <div className="public-wrap public-section">
+    <div className="public-section-heading"><div><p className="public-eyebrow">At your fingertips</p><h2>How can we help?</h2></div></div>
+    <section className="service-editorial-grid">{services.map((service, index) => <article className="service-editorial-card" key={service.slug}>
+      <Link className="service-editorial-photo" to={`/servicedetail/${service.slug}`} aria-label={`Explore ${service.title}`}>
+        <img src={service.image} alt="" loading="lazy" /><span>0{index + 1}</span></Link>
+      <div><h2>{service.title}</h2><p>{service.description}</p>
+        <Link className="text-link" to={`/servicedetail/${service.slug}`}>View details <FaArrowRight /></Link></div>
+    </article>)}</section>
+    <ExploreCards paths={["/gallery", "/blogs", "/faq"]} />
+  </div>
+</main>;
 
-export default Service
+export default Service;

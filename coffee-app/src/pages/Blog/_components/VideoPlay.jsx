@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Modal from "./Modal";
 
 const VideoPlay = () => {
@@ -12,14 +12,14 @@ const VideoPlay = () => {
         <div className="grid grid-cols-1">
             <div className="">
                 <div className="border-2 border-gray-100 shadow-lg mt-10 md:mt-12">
-                    <img src="./inner_b1.jpg" alt="" className="w-full h-auto" />
+                    <img src="/inner_b1.jpg" alt="" className="w-full h-auto" />
                     <div className="relative flex items-center justify-center">
                         {/* Modal toggle button */}
                         <button
                             onClick={toggleModal}
                             className="absolute bottom-[80px] md:bottom-[224px] flex items-center justify-center w-20 h-20 bg-white rounded-full shadow-lg"
                         >
-                            <img src="./play-button.png" alt="" className="w-16 h-16" />
+                            <img src="/play-button.png" alt="" className="w-16 h-16" />
                         </button>
 
                         {/* Main modal */}

@@ -3,18 +3,21 @@ import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
+  email: { type: String, required: true, unique: true, trim: true, lowercase: true },
   password: { type: String, required: true },
   role: { type: String, enum: ["user", "partner", "admin"], default: "user" },
   image: { type: String },
-  fabGame: { type: String, required: true },
+  favoriteCoffees: [{ type: mongoose.Schema.Types.ObjectId, ref: "Coffee" }],
+  notificationsSeenAt: Date,
+  tokenVersion: { type: Number, default: 0 },
+  resetTokenHash: { type: String, select: false },
+  resetTokenExpires: { type: Date, select: false },
 });
 
-userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
-  const salt = await bcrypt.genSalt(10);
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
+  const salt = await bcrypt.genSalt(12);
   this.password = await bcrypt.hash(this.password, salt);
-  next();
 });
 
 userSchema.methods.matchPassword = async function (enteredPassword) {

@@ -1,35 +1,26 @@
-import React from 'react';
-import ServiceList from './_components/ServiceList';
-import BestService from './_components/BestService';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from "react-router-dom";
+import { FaArrowLeft, FaArrowRight, FaCircleCheck } from "react-icons/fa6";
+import PageIntro from "../../components/Public/PageIntro";
+import ExploreCards from "../../components/Public/ExploreCards";
+import { services } from "../Service/services";
 
 const ServiceDetail = () => {
-  return (
-    <div>
-      <div className="bg-[url('./bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[400px]">
-        <div className='flex flex-col justify-center items-center'>
-          <h1 className='text-center text-4xl sm:text-6xl md:text-7xl text-white font-semibold'>
-            Service Detail
-          </h1>
-          <div className='flex gap-3 justify-center items-center mt-4'>
-            <Link to='/' className='text-sm md:text-md font-bold text-white'>Home</Link>
-            <p className='text-sm md:text-md font-bold text-gray-300 border-l-2 pl-3 md:pl-5'>Service Detail</p>
-          </div>
-        </div>
-      </div>
-      
-      <div className='mx-4 sm:mx-10 md:mx-28 my-4 md:my-14'>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-12">
-          <div className='col-span-1 lg:col-span-2'>
-            <ServiceList />
-          </div>
-          <div className='col-span-1 lg:col-span-4'>
-            <BestService />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  const { slug } = useParams();
+  const service = services.find((item) => item.slug === slug);
+  if (!service) return <div className="public-wrap public-section"><p>Service not found.</p>
+    <Link to="/service" className="text-link">All services</Link></div>;
+  return <main>
+    <PageIntro eyebrow="Café services" title={service.title}>{service.description}</PageIntro>
+    <section className="public-wrap public-section">
+      <Link to="/service" className="text-link"><FaArrowLeft /> All services</Link>
+      <div className="home-story mt-5"><img src={service.image} alt="" />
+        <div><p className="public-eyebrow">Service guide</p><h2>{service.title}</h2><p>{service.description}</p>
+          <h3>How it works</h3><ul className="editorial-detail-list">{service.steps.map(step =>
+            <li key={step}><FaCircleCheck aria-hidden="true" />{step}</li>)}</ul>
+          <Link to={service.path} className="public-button">{service.action} <FaArrowRight /></Link></div></div>
+      <ExploreCards paths={["/menu", "/booktable", "/faq"].filter(path => path !== service.path)} title="Related pages" />
+    </section>
+  </main>;
 };
 
 export default ServiceDetail;

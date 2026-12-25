@@ -1,11 +1,10 @@
-import React from 'react';
 
 const NewsLetter = () => {
   return (
     <div className='py-5 md:py-20'>
       <div className='flex flex-col justify-center items-center'>
         <div className="flex justify-center items-center gap-3">
-          <img src="./cb.png" alt="" className="w-6 h-6" />
+          <img src="/cb.png" alt="" className="w-6 h-6" />
           <p className="text-[18px] md:text-[22px] text-[#3f271e] font-semibold font-caudex">NEWSLETTER</p>
         </div>
         <div className="text-center mb-16">
@@ -28,7 +27,7 @@ const NewsLetter = () => {
         </div>
       </div>
       <div className="relative">
-        <img src="./an-img-07.png" alt="" className="absolute animate-bounce bottom-[4rem] left-1" />
+        <img src="/an-img-07.png" alt="" className="absolute animate-bounce bottom-[4rem] left-1" />
       </div>
     </div>
   );

@@ -30,6 +30,7 @@ const coffeeSchema = new mongoose.Schema({
     type: Boolean,
     default: true,
   },
+  stock: { type: Number, default: null, min: 0, validate: value => value == null || Number.isInteger(value) },
   rating: {
     type: Number,
     default: 0,

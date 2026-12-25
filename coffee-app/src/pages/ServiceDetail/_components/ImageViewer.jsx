@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from "react";
 
 const ImageGallery = () => {
   // List of images
   const images = [
-    './img1.jpg',
-    './img2.jpg',
-    './img3.jpg',
-    './img4.jpg', // Add your image paths here
+    '/img1.jpg',
+    '/img2.jpg',
+    '/img3.jpg',
+    '/img4.jpg', // Add your image paths here
   ];
 
   // Set the first image as the default main image

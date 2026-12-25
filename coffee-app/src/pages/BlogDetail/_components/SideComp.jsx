@@ -1,6 +1,3 @@
-import React from 'react';
-import { BsWordpress } from 'react-icons/bs';
-import { FaFacebookF, FaInstagram, FaLinkedin, FaTwitter, FaWordpress } from 'react-icons/fa';
 
 const SideComp = () => {
   return (
@@ -25,11 +22,11 @@ const SideComp = () => {
         <div className='mx-4 sm:mx-6 md:mx-8'>
           <p className='text-xl sm:text-2xl font-caudex font-semibold my-4'>Follow Us</p>
           <div className='flex gap-4 flex-wrap'>
-            <img src='./facebook.png' alt='Facebook' className='w-8 h-8' />
-            <img src='./instagram.png' alt='Instagram' className='w-8 h-8' />
-            <img src='./linkedin.png' alt='LinkedIn' className='w-8 h-8' />
-            <img src='./twitter.png' alt='Twitter' className='w-8 h-8' />
-            <img src='./youtube.png' alt='YouTube' className='w-8 h-8' />
+            <img src='/facebook.png' alt='Facebook' className='w-8 h-8' />
+            <img src='/instagram.png' alt='Instagram' className='w-8 h-8' />
+            <img src='/linkedin.png' alt='LinkedIn' className='w-8 h-8' />
+            <img src='/twitter.png' alt='Twitter' className='w-8 h-8' />
+            <img src='/youtube.png' alt='YouTube' className='w-8 h-8' />
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const Crousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -6,21 +6,21 @@ const Crousel = () => {
   // Array of images for the carousel
   const images = [
     {
-      src: "./inner_b2.jpg",
+      src: "/inner_b2.jpg",
       date: "24th March 2024",
       title: "Lorem ipsum dolor sit amet, consectetur cing elit.",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.",
     },
     {
-      src: "./inner_b1.jpg",
+      src: "/inner_b1.jpg",
       date: "25th March 2024",
       title: "Sed ut perspiciatis unde omnis iste natus error.",
       description:
         "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.",
     },
     {
-      src: "./inner_b3.jpg",
+      src: "/inner_b3.jpg",
       date: "26th March 2024",
       title: "But I must explain to you how all this mistaken idea.",
       description:

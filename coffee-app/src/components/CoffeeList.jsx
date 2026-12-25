@@ -1,5 +1,4 @@
 // src/components/CoffeeList.jsx
-import React from "react";
 
 const CoffeeList = ({ coffees, onEdit, onDelete }) => {
     return (
@@ -10,7 +9,7 @@ const CoffeeList = ({ coffees, onEdit, onDelete }) => {
                     className="border rounded p-4 shadow bg-white flex flex-col"
                 >
                     <img
-                        src={`http://localhost:5000/uploads/${coffee.images[0]}`}
+                        src={`/uploads/${coffee.images[0]}`}
                         alt={coffee.name}
                         className="h-48 w-full object-cover mb-4 rounded"
                     />

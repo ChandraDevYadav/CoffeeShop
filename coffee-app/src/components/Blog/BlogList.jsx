@@ -1,80 +1,82 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { FaArrowRight, FaNewspaper } from "react-icons/fa6";
+import { api } from "../../api/client";
+import { imageSource } from "../../utils/imageUtils";
+import StoryAuthor from "../Public/StoryAuthor";
+import { imageValues } from "../../utils/imageUtils";
+import { FaMagnifyingGlass } from "react-icons/fa6";
+import PhotoCarousel from "../Public/PhotoCarousel";
+import { StarDisplay } from "../Public/StarRating";
+import Pagination from "../Public/Pagination";
+import { paginate } from "../../utils/pagination";
 
 const BlogList = () => {
-    const [blogs, setBlogs] = useState([]);
-
-    const fetchBlogs = async () => {
-        try {
-            const res = await axios.get('http://localhost:5000/api/blogs');
-            setBlogs(res.data);
-        } catch (err) {
-            console.error('Error fetching blogs:', err);
-        }
-    };
-
-    useEffect(() => {
-        fetchBlogs();
-    }, []);
-
-    const handleDelete = async (id) => {
-        if (!window.confirm('Are you sure you want to delete this blog?')) return;
-        try {
-            await axios.delete(`http://localhost:5000/api/blogs/${id}`);
-            setBlogs((prev) => prev.filter((blog) => blog._id !== id));
-        } catch (err) {
-            console.error('Error deleting blog:', err);
-        }
-    };
-
-    return (
-        <div className="max-w-6xl mx-auto px-4 py-10">
-            <h2 className="text-3xl font-bold mb-8 text-center">Latest Blog Posts</h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {blogs.map((blog) => (
-                    <div key={blog._id} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition relative">
-                        <button
-                            onClick={() => handleDelete(blog._id)}
-                            className="absolute top-2 right-2 bg-red-500 text-white text-xs px-3 py-1 rounded hover:bg-red-600 z-10"
-                        >
-                            Delete
-                        </button>
-
-                        <img
-                            src={`http://localhost:5000/uploads/blog/${blog.image[0]}`}
-                            alt="Blog"
-                            className="w-full h-48 object-cover"
-                        />
-
-                        <div className="p-4">
-                            <div className="flex items-center gap-3 mb-3">
-                                <img
-                                    src={`http://localhost:5000/uploads/blog/${blog.userImage}`}
-                                    alt="User"
-                                    className="w-10 h-10 rounded-full object-cover border"
-                                />
-                                <div>
-                                    <p className="font-semibold">{blog.author}</p>
-                                    <p className="text-sm text-gray-500">{new Date(blog.date).toLocaleDateString()}</p>
-                                </div>
-                            </div>
-
-                            <h3 className="text-xl font-bold mb-2">{blog.title}</h3>
-                            <p className="text-gray-600 line-clamp-3 mb-4">{blog.description}</p>
-
-                            <Link
-                                to={`/blogs/${blog._id}`}
-                                className="inline-block bg-blue-600 text-white text-sm px-4 py-2 rounded hover:bg-blue-700 transition"
-                            >
-                                Details
-                            </Link>
-                        </div>
-                    </div>
-                ))}
-            </div>
+  const [blogs, setBlogs] = useState([]);
+  const [status, setStatus] = useState("loading");
+  const [attempt, setAttempt] = useState(0);
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    const controller = new AbortController();
+    api.get("/api/blogs", { signal: controller.signal }).then(({ data }) => {
+      setBlogs(Array.isArray(data) ? data : []); setStatus("ready");
+    }).catch(() => { if (!controller.signal.aborted) setStatus("error"); });
+    return () => controller.abort();
+  }, [attempt]);
+  const categories = [...new Set(blogs.map((blog) => blog.category).filter(Boolean))].sort();
+  const visible = blogs.filter((blog) => (category === "All" || blog.category === category) &&
+    [blog.title, blog.description, blog.author, blog.category, ...(blog.tags || [])]
+      .join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+  const results = paginate(visible, page, 9);
+  const changePage = next => {
+    setPage(next);
+    document.getElementById("journal-results")?.scrollIntoView({ block: "start" });
+  };
+  return <main>
+    <header className="blog-intro">
+      <div className="public-wrap blog-intro-inner">
+        <div><Link to="/" className="public-back">← Home</Link>
+          <p className="public-eyebrow">The Sip journal</p>
+          <h1>Coffee stories</h1><p>News, brewing guides and moments from the café.</p></div>
+        {status === "ready" && <span className="blog-count">{blogs.length} {blogs.length === 1 ? "story" : "stories"}</span>}
+      </div>
+    </header>
+    <section className="public-wrap public-section">
+      <div id="journal-results" className="public-section-heading"><div><p className="public-eyebrow">The journal</p><h2>Latest stories</h2></div></div>
+      <div className="catalog-toolbar">
+        <label className="catalog-search"><FaMagnifyingGlass aria-hidden="true" />
+          <input aria-label="Search stories" placeholder="Search stories or authors" value={query}
+            onChange={(event) => { setQuery(event.target.value); setPage(1); }} /></label>
+        <div className="catalog-filters" aria-label="Filter stories by category">
+          {["All", ...categories].map((item) => <button key={item} aria-pressed={category === item}
+            onClick={() => { setCategory(item); setPage(1); }}>{item}</button>)}
         </div>
-    );
+      </div>
+      {status === "loading" ? <p className="public-empty">Loading stories…</p>
+        : status === "error" ? <div className="public-empty">Unable to load stories. <button className="text-link"
+          onClick={() => { setStatus("loading"); setAttempt(attempt + 1); }}>Retry</button></div>
+        : !blogs.length ? <p className="public-empty">No stories have been published yet.</p>
+        : !visible.length ? <p className="public-empty">No stories match your search.</p>
+        : <div className="journal-grid story-grid">{results.items.map((blog, index) => {
+          const photos = imageValues(blog.image);
+          return <article className={`journal-card story-card ${index === 0 ? "story-featured" : ""}`} key={blog._id}>
+            <div className="story-card-gallery">
+              {photos.length ? <PhotoCarousel title={blog.title} images={photos.map((src) => imageSource("blogs", src))} />
+                : <div className="journal-image"><FaNewspaper /></div>}
+            </div>
+            <div className="journal-body"><p className="public-eyebrow">{blog.category || "Café journal"}</p>
+              <h3><Link to={`/blogs/${blog._id}`}>{blog.title}</Link></h3><p>{blog.description}</p>
+              {blog.ratingSummary?.count > 0 && <p><StarDisplay value={blog.ratingSummary.average} />
+                {" "}{blog.ratingSummary.average.toFixed(1)} / 5 ({blog.ratingSummary.count})</p>}
+              <StoryAuthor blog={blog} />
+              <Link to={`/blogs/${blog._id}`} className="text-link">Read story <FaArrowRight /></Link></div>
+          </article>;
+        })}</div>}
+      {status === "ready" && <Pagination label="Story pagination" page={results.page} totalPages={results.totalPages} onPage={changePage} />}
+    </section>
+  </main>;
 };
 
 export default BlogList;

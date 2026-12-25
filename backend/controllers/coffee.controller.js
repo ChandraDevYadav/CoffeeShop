@@ -1,4 +1,9 @@
 import { Coffee } from "../models/coffee.model.js";
+import { reviewSummaries, emptySummary } from "../utils/review-summary.js";
+
+const parseTypes = (value) => Array.isArray(value)
+  ? value.map(String).map((type) => type.trim()).filter(Boolean)
+  : typeof value === "string" ? value.split(",").map((type) => type.trim()).filter(Boolean) : [];
 
 // Create Coffee
 export const createCoffee = async (req, res) => {
@@ -12,7 +17,7 @@ export const createCoffee = async (req, res) => {
       description,
       oldPrice,
       newPrice,
-      types,
+      types: parseTypes(types),
     });
 
     await coffee.save();
@@ -28,7 +33,10 @@ export const createCoffee = async (req, res) => {
 export const getCoffees = async (req, res) => {
   try {
     const coffees = await Coffee.find();
-    res.status(200).json(coffees);
+    const summaries = await reviewSummaries(coffees.map(coffee => coffee._id));
+    res.status(200).json(coffees.map(coffee => ({
+      ...coffee.toObject(), reviewSummary: summaries.get(String(coffee._id)) || emptySummary(),
+    })));
   } catch (error) {
     res
       .status(500)
@@ -43,7 +51,8 @@ export const getCoffeeById = async (req, res) => {
     if (!coffee) {
       return res.status(404).json({ message: "Coffee not found" });
     }
-    res.status(200).json(coffee);
+    const summaries = await reviewSummaries([coffee._id]);
+    res.status(200).json({ ...coffee.toObject(), reviewSummary: summaries.get(String(coffee._id)) || emptySummary() });
   } catch (error) {
     res
       .status(500)
@@ -62,8 +71,11 @@ export const updateCoffee = async (req, res) => {
 
     const updatedCoffee = await Coffee.findByIdAndUpdate(
       req.params.id,
-      { name, description, oldPrice, newPrice, types },
-      { new: true }
+      {
+        name, description, oldPrice, newPrice, types: parseTypes(types),
+        ...(req.files?.length ? { images: req.files.map((file) => file.filename) } : {}),
+      },
+      { new: true, runValidators: true }
     );
 
     res

@@ -1,4 +1,3 @@
-import React from "react";
 import {
   FaFacebook,
   FaInstagram,
@@ -14,7 +13,7 @@ const Profile = () => {
         <div className="bg-[#f9f9f9] py-16 px-4 md:px-8 lg:px-16">
           <div className="flex justify-center items-center relative">
             <img
-              src="./team_member_2.png"
+              src="/team_member_2.png"
               className="w-28 h-28 rounded-full absolute bottom-2"
               alt=""
             />

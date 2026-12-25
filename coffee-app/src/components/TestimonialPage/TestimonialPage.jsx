@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
-import { TfiAngleLeft, TfiAngleRight } from "react-icons/tfi";
+import { useState } from "react";
 
 const testimonials = [
   {
     id: 1,
-    image: "./team_member_1.png",
+    image: "/team_member_1.png",
     name: 'John Doe',
     position: 'Client',
     description: '“Phasellus aliquam quis lorem amet dapibus feugiat vitae purus vitae efficitur. Vestibulum sed elit id orci rhoncus ultricies. Morbi vitae semper consequat ipsum semper quam”.',
@@ -12,7 +11,7 @@ const testimonials = [
   },
   {
     id: 2,
-    image: "./team_member_2.png",
+    image: "/team_member_2.png",
     name: 'Jane Smith',
     position: 'Client',
     description: '“Phasellus aliquam quis lorem amet dapibus feugiat vitae purus vitae efficitur. Vestibulum sed elit id orci rhoncus ultricies. Morbi vitae semper consequat ipsum semper quam”.',
@@ -20,7 +19,7 @@ const testimonials = [
   },
   {
     id: 3,
-    image: "./team_member_3.png",
+    image: "/team_member_3.png",
     name: 'Bob Johnson',
     position: 'Client',
     description: '“Phasellus aliquam quis lorem amet dapibus feugiat vitae purus vitae efficitur. Vestibulum sed elit id orci rhoncus ultricies. Morbi vitae semper consequat ipsum semper quam”.',
@@ -28,7 +27,7 @@ const testimonials = [
   },
   {
     id: 4,
-    image: "./team_member_4.png",
+    image: "/team_member_4.png",
     name: 'Alice Williams',
     position: 'Client',
     description: '“Phasellus aliquam quis lorem amet dapibus feugiat vitae purus vitae efficitur. Vestibulum sed elit id orci rhoncus ultricies. Morbi vitae semper consequat ipsum semper quam”.',
@@ -58,7 +57,7 @@ const TestimonialPage = () => {
     >
       <div className='mt-[1rem] pt-10 md:pt-0 md:mt-[4rem] border-t border-gray-300 md:border-t-0'>
         <div className="flex justify-center items-center gap-3">
-          <img src="./cb.png" alt="" className="w-6 h-6" />
+          <img src="/cb.png" alt="" className="w-6 h-6" />
           <p className="text-[18px] md:text-[22px] text-[#3f271e] font-semibold font-caudex">OUR ONLINE SHOP</p>
         </div>
         <div className="text-center">
@@ -86,7 +85,7 @@ const TestimonialPage = () => {
               {Array.from({ length: 5 }, (_, index) => (
                 <img
                   key={index}
-                  src={index < testimonials[currentIndex].rating ? './star.png' : './star1.png'}
+                  src={index < testimonials[currentIndex].rating ? '/star.png' : '/star1.png'}
                   alt="rating star"
                   className="w-6 h-6"
                 />
@@ -94,7 +93,7 @@ const TestimonialPage = () => {
             </div>
             <p className="text-gray-600 mb-4">{testimonials[currentIndex].description}</p>
             <div className='relative'>
-              <img src="./qt-icon.png" alt="" className='w-10 h-10 absolute bottom-48 left-[32rem]' />
+              <img src="/qt-icon.png" alt="" className='w-10 h-10 absolute bottom-48 left-[32rem]' />
             </div>
           </div>
 
@@ -112,7 +111,7 @@ const TestimonialPage = () => {
                 {Array.from({ length: 5 }, (_, index) => (
                   <img
                     key={index}
-                    src={index < testimonials[currentIndex + 1].rating ? './star.png' : './star1.png'}
+                    src={index < testimonials[currentIndex + 1].rating ? '/star.png' : '/star1.png'}
                     alt="rating star"
                     className="w-6 h-6"
                   />
@@ -120,7 +119,7 @@ const TestimonialPage = () => {
               </div>
               <p className="text-gray-600 mb-4">{testimonials[currentIndex + 1].description}</p>
               <div className='relative'>
-                <img src="./qt-icon.png" alt="" className='w-10 h-10 absolute bottom-48 left-[32rem]' />
+                <img src="/qt-icon.png" alt="" className='w-10 h-10 absolute bottom-48 left-[32rem]' />
               </div>
             </div>
           )}
@@ -134,13 +133,13 @@ const TestimonialPage = () => {
             className="bg-white text-black p-2 ml-4 rounded-full hover:bg-[#6f3727] shadow"
             onClick={prevSlide}
           >
-            <img src="./square.png" className='w-3 h-3' alt="" />
+            <img src="/square.png" className='w-3 h-3' alt="" />
           </button>
           <button
             className="bg-white text-black mr-4 p-2 rounded-full hover:bg-[#6f3727] shadow"
             onClick={nextSlide}
           >
-            <img src="./square.png" className='w-3 h-3' alt="" />
+            <img src="/square.png" className='w-3 h-3' alt="" />
           </button>
         </div>
       )}

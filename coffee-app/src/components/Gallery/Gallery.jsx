@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaPlus } from "react-icons/fa"; // FontAwesome icon for the plus sign
 
 const ImageGallery = () => {
@@ -36,7 +36,7 @@ const ImageGallery = () => {
   return (
     <div className="pb-12">
       <div className="flex justify-center items-center gap-3">
-        <img src="./cb.png" alt="" className="w-6 h-6" />
+        <img src="/cb.png" alt="" className="w-6 h-6" />
         <p className="text-[22px] text-[#3f271e] font-semibold font-caudex">
           OUR GALLERY
         </p>

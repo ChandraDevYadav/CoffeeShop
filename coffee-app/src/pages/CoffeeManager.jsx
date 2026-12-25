@@ -1,5 +1,5 @@
 // src/pages/CoffeeManager.jsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CoffeeForm from "../components/CoffeeForm";
 import CoffeeList from "../components/CoffeeList";
 import {

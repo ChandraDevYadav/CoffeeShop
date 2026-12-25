@@ -1,5 +1,5 @@
 // Import required modules and icons
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaShoppingCart } from "react-icons/fa";
 
 // Product array with image, name, type, old price, and new price
@@ -302,7 +302,7 @@ const products = [
   },
   {
     id: 38,
-    image: "./img1.jpg", // replace with actual image path
+    image: "/img1.jpg", // replace with actual image path
     name: "Green Tea Smoothie",
     type: "Green Tea",
     oldPrice: "$160",

@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import FilePreviews from "./Reusable/FilePreviews";
+import { imageSource, imageValues } from "../utils/imageUtils";
 
 const CoffeeForm = ({ onSubmit, initialData = {}, isEditing }) => {
     const [form, setForm] = useState({
@@ -9,8 +11,6 @@ const CoffeeForm = ({ onSubmit, initialData = {}, isEditing }) => {
         types: "",
         images: null,
     });
-
-    const [imagePreviews, setImagePreviews] = useState([]);
 
     useEffect(() => {
         if (isEditing && initialData) {
@@ -23,24 +23,6 @@ const CoffeeForm = ({ onSubmit, initialData = {}, isEditing }) => {
                 images: null, // Reset file input
             });
 
-            // Handle image preview for existing image URLs or paths
-            if (initialData.images) {
-                const BASE_URL = "http://localhost:5000"; // Change this to match your backend
-                const images = Array.isArray(initialData.images)
-                    ? initialData.images
-                    : [initialData.images];
-
-                const previews = images.map((img) => {
-                    if (typeof img === "string") {
-                        return img.startsWith("http") ? img : `${BASE_URL}/${img}`;
-                    } else if (img.url) {
-                        return img.url.startsWith("http") ? img.url : `${BASE_URL}/${img.url}`;
-                    }
-                    return "";
-                });
-
-                setImagePreviews(previews);
-            }
         }
     }, [initialData, isEditing]);
 
@@ -48,12 +30,8 @@ const CoffeeForm = ({ onSubmit, initialData = {}, isEditing }) => {
         const { name, value, files } = e.target;
 
         if (name === "images" && files.length > 0) {
-            setForm({ ...form, images: files });
+            setForm({ ...form, images: Array.from(files) });
 
-            const previews = Array.from(files).map((file) =>
-                URL.createObjectURL(file)
-            );
-            setImagePreviews(previews);
         } else {
             setForm({ ...form, [name]: value });
         }
@@ -128,19 +106,6 @@ const CoffeeForm = ({ onSubmit, initialData = {}, isEditing }) => {
                 required
             />
 
-            {imagePreviews.length > 0 && (
-                <div className="flex flex-wrap gap-4 mb-4">
-                    {imagePreviews.map((src, idx) => (
-                        <img
-                            key={idx}
-                            src={src}
-                            alt={`Preview ${idx}`}
-                            className="w-24 h-24 object-cover rounded border"
-                        />
-                    ))}
-                </div>
-            )}
-
             <input
                 name="images"
                 type="file"
@@ -150,6 +115,13 @@ const CoffeeForm = ({ onSubmit, initialData = {}, isEditing }) => {
                 accept="image/*"
                 required={!isEditing}
             />
+            {form.images?.length
+                ? <FilePreviews files={form.images} label="Coffee image preview" />
+                : isEditing && <div className="record-image-grid mb-4">
+                    {imageValues(initialData.images).map((src, index) => <img key={index}
+                        src={imageSource("coffees", src)} alt={`Current coffee image ${index + 1}`}
+                        className="file-preview-image" />)}
+                </div>}
 
             <button
                 type="submit"

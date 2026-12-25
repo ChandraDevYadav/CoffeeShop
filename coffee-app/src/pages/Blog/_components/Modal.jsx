@@ -1,4 +1,3 @@
-import React from 'react';
 
 const Modal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
@@ -11,8 +10,8 @@ const Modal = ({ isOpen, onClose }) => {
           {/* Modal header */}
           <div className="flex items-center justify-between p-4 border-b rounded-t dark:border-gray-600">
             <div className='flex gap-4 sm:gap-6'>
-                <img src="./clock.png" alt="" className='w-4 h-4 sm:w-6 sm:h-6' />
-                <img src="./share.png" alt="" className='w-4 h-4 sm:w-6 sm:h-6' />
+                <img src="/clock.png" alt="" className='w-4 h-4 sm:w-6 sm:h-6' />
+                <img src="/share.png" alt="" className='w-4 h-4 sm:w-6 sm:h-6' />
             </div>
             <button
               type="button"

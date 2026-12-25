@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import Card from './_components/Card';
 import VideoPlay from './_components/VideoPlay';
@@ -9,7 +8,7 @@ import Search from './_components/Search';
 const Blog = () => {
   return (
     <div>
-      <div className="bg-[url('./bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[400px]">
+      <div className="bg-[url('/bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[400px]">
         <div className='text-center'>
           <h1 className='text-4xl md:text-5xl lg:text-7xl text-white font-semibold'>Blog</h1>
           <div className='flex gap-3 justify-center items-center mt-8'>

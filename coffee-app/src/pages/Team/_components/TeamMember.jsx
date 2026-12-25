@@ -1,5 +1,4 @@
 // Import required modules and icons
-import React from "react";
 import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
 
 // Team array with image, name, and role

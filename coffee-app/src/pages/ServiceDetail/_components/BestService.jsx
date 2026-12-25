@@ -1,4 +1,3 @@
-import React from "react";
 
 const BestService = () => {
   return (
@@ -18,10 +17,10 @@ const BestService = () => {
         </p>
         <div className="grid grid-cols-2 gap-6">
           <div>
-            <img src="./co2.jpg" alt="" className="" />
+            <img src="/co2.jpg" alt="" className="" />
           </div>
           <div>
-            <img src="./co3.jpg" alt="" className="" />
+            <img src="/co3.jpg" alt="" className="" />
           </div>
         </div>
         <h1 className="text-[24px] font-caudex font-semibold mt-10 mb-4">
@@ -55,7 +54,7 @@ const BestService = () => {
           enim vis metus cras fusce lectus sed luctus quis Clas nisl blandit
           parturient molestie praesent nec
         </p>
-        <img src="./protfolio-img01.png" alt="" className="mb-10" />
+        <img src="/protfolio-img01.png" alt="" className="mb-10" />
         <p className="text-gray-400">
           Phasellus hac phasellus consequat malesuada veler aliquam dictumst
           amet a phasellus lacinia integer curabitur duis. Urna taciti nisl

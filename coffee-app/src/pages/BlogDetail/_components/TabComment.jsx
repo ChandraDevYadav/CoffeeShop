@@ -1,4 +1,3 @@
-import React from 'react'
 
 const TabComment = () => {
   return (
@@ -19,7 +18,7 @@ const TabComment = () => {
           </div>
           <div className='flex items-center justify-center'>
             <div className='p-4 rounded-full bg-cyan-100 w-14 md:w-16'>
-              <img src="./menu.png" alt="" className='w-6 md:w-8 h-6 md:h-8' />
+              <img src="/menu.png" alt="" className='w-6 md:w-8 h-6 md:h-8' />
             </div>
           </div>
           <div className=''>

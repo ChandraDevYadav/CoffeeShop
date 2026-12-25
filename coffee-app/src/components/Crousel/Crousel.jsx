@@ -1,56 +1,65 @@
-import React, { useState } from 'react';
-import { TfiAngleLeft, TfiAngleRight } from "react-icons/tfi";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { FaArrowLeft, FaArrowRight, FaMugHot, FaPause, FaPlay } from "react-icons/fa6";
 
-// Sample images for the carousel
-const images = [
-  "./crousel1.jpg",
-  "./crousel2.jpg",
-  "./crousel3.jpg",
+const slides = [
+  { image: "/crousel1.jpg", title: "Coffee, crafted for your moment.", caption: "Discover the warmth of Sip Coffee." },
+  { image: "/crousel2.jpg", title: "Find your favorite pour.", caption: "Explore our selection of café classics." },
+  { image: "/crousel3.jpg", title: "A table awaits you.", caption: "Make time for a great cup and good company." },
 ];
 
 const Carousel = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false); // Track hover state
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  const nextSlide = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
-  };
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
-  const prevSlide = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1
-    );
-  };
+  useEffect(() => {
+    if (paused || hovered || focused || reducedMotion) return;
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % slides.length), 7000);
+    return () => window.clearInterval(timer);
+  }, [paused, hovered, focused, reducedMotion]);
+
+  const move = (direction) => setIndex((current) => (current + direction + slides.length) % slides.length);
+  const slide = slides[index];
 
   return (
-    <div
-      className="w-full h-full"
-      onMouseEnter={() => setIsHovered(true)}  // Show buttons on hover
-      onMouseLeave={() => setIsHovered(false)} // Hide buttons when not hovering
-    >
-      <div className="overflow-hidden relative">
-        <img
-          src={images[currentIndex]}
-          alt={`Slide ${currentIndex + 1}`}
-          className="w-full h-[250px] sm:h-[350px] md:h-[450px] lg:h-[600px] transition-transform duration-500 object-cover"
-        />
+    <section className="cafe-carousel" aria-label="Café highlights" aria-roledescription="carousel"
+      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+      <img key={slide.image} src={slide.image} alt="" className="cafe-slide-image" />
+      <div className="cafe-slide-shade" />
+      <div className="cafe-slide-copy" key={slide.title}>
+        <span className="cafe-pill"><FaMugHot aria-hidden="true" /> Sip Coffee</span>
+        <h1>{slide.title}</h1>
+        <p>{slide.caption}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link to="/booktable" className="cafe-cta">Book a table <FaArrowRight aria-hidden="true" /></Link>
+          <Link to="/menu" className="cafe-cta cafe-cta-ghost">Explore menu</Link>
+        </div>
       </div>
-      {/* Arrow Buttons */}
-      <div className={`absolute top-[60%] left-0 right-0 flex justify-between transform -translate-y-1/2 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-        <button
-          className="bg-white text-black p-2 sm:p-3 md:p-4 ml-2 md:ml-4 rounded-full hover:bg-[#6f3727] transition-colors duration-200"
-          onClick={prevSlide}
-        >
-          <TfiAngleLeft className='w-5 h-5 md:w-6 md:h-6' />
-        </button>
-        <button
-          className="bg-white text-black p-2 sm:p-3 md:p-4 mr-2 md:mr-4 rounded-full hover:bg-[#6f3727] transition-colors duration-200"
-          onClick={nextSlide}
-        >
-          <TfiAngleRight className='w-5 h-5 md:w-6 md:h-6' />
-        </button>
+      <div className="cafe-slide-controls">
+        <div className="flex items-center gap-2">
+          {slides.map((item, i) => <button key={item.image} type="button" className="cafe-dot"
+            aria-label={`Show slide ${i + 1}`} aria-current={i === index ? "true" : undefined} onClick={() => setIndex(i)} />)}
+        </div>
+        <div className="flex items-center gap-2">
+          {!reducedMotion && <button type="button" className="cafe-control" aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+            onClick={() => setPaused(!paused)}>{paused ? <FaPlay /> : <FaPause />}</button>}
+          <button type="button" className="cafe-control" aria-label="Previous slide" onClick={() => move(-1)}><FaArrowLeft /></button>
+          <button type="button" className="cafe-control" aria-label="Next slide" onClick={() => move(1)}><FaArrowRight /></button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

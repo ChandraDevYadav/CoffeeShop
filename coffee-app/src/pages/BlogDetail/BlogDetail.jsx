@@ -1,4 +1,3 @@
-import React from 'react';
 import SideComp from './_components/SideComp';
 import { Link } from 'react-router-dom';
 import MainComp from './_components/MainComp';
@@ -12,7 +11,7 @@ const BlogDetail = () => {
   return (
     <div className="mb-16">
       {/* Background Image Section */}
-      <div className="bg-[url('./bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[300px] md:h-[400px]">
+      <div className="bg-[url('/bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[300px] md:h-[400px]">
         <div className="justify-center items-center">
           <h1 className="text-center text-3xl md:text-5xl lg:text-7xl text-white font-semibold">
             Blog Detail

@@ -1,9 +1,8 @@
-import React from 'react';
 
 const Marquee = () => {
   return (
     <div className="w-full h-[11rem] md:h-[9rem] sm:h-[7rem] bg-[#f0bdaf] overflow-hidden flex items-center">
-      <marquee behavior="alternate" direction="right" scrollamount="12">
+      <div className="w-full overflow-x-auto">
         <div className='flex gap-8 my-4'>
           <img src="mq1.png" alt="Image 1" className="w-32 h-32 sm:w-20 sm:h-20 md:w-28 md:h-28" />
           <img src="mq2.png" alt="Image 2" className="w-32 h-32 sm:w-20 sm:h-20 md:w-28 md:h-28" />
@@ -15,7 +14,7 @@ const Marquee = () => {
           <img src="mq8.png" alt="Image 8" className="w-32 h-32 sm:w-20 sm:h-20 md:w-28 md:h-28" />
           <img src="mq9.png" alt="Image 9" className="w-32 h-32 sm:w-20 sm:h-20 md:w-28 md:h-28" />
         </div>
-      </marquee>
+      </div>
     </div>
   );
 };

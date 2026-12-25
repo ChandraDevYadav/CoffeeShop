@@ -1,4 +1,3 @@
-import React from 'react';
 import { FaEnvelope, FaGlobe, FaUser } from 'react-icons/fa';
 
 const ReplySec = () => {

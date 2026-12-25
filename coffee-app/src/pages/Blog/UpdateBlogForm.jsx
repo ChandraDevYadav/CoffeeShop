@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import { useEffect, useState } from "react";
+import { api as axios } from "../../api/client.js";
 import { useParams, useNavigate } from 'react-router-dom';
+import FilePreviews from "../../components/Reusable/FilePreviews";
+import { imageSource, imageValues } from "../../utils/imageUtils";
 
 const UpdateBlogForm = () => {
     const { id } = useParams();
@@ -13,16 +15,16 @@ const UpdateBlogForm = () => {
         tags: [],
     });
 
-    const [imagePreview, setImagePreview] = useState('');
+    const [existingImages, setExistingImages] = useState([]);
     const [image, setImage] = useState(null);
 
     useEffect(() => {
         const fetchBlog = async () => {
             try {
-                const res = await axios.get(`http://localhost:5000/api/blogs/${id}`);
+                const res = await axios.get(`/api/blogs/${id}`);
                 const { title, description, category, rating, tags, image } = res.data;
                 setFormData({ title, description, category, rating, tags });
-                setImagePreview(`http://localhost:5000/uploads/blog/${image}`);
+                setExistingImages(imageValues(image));
             } catch (err) {
                 console.error('Error fetching blog:', err);
             }
@@ -44,7 +46,6 @@ const UpdateBlogForm = () => {
         const file = e.target.files[0];
         if (file) {
             setImage(file);
-            setImagePreview(URL.createObjectURL(file));
         }
     };
 
@@ -59,7 +60,7 @@ const UpdateBlogForm = () => {
         if (image) updatedData.append('image', image);
 
         try {
-            await axios.put(`http://localhost:5000/api/blogs/${id}`, updatedData, {
+            await axios.put(`/api/blogs/${id}`, updatedData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
             alert('Blog updated successfully!');
@@ -119,7 +120,11 @@ const UpdateBlogForm = () => {
                 <div>
                     <label className="block mb-1 font-medium">Image</label>
                     <input type="file" onChange={handleImageChange} className="mb-3" />
-                    {imagePreview && <img src={imagePreview} alt="Preview" className="w-full h-48 object-cover rounded" />}
+                    {image ? <FilePreviews files={image} label="Blog image preview" /> :
+                        <div className="record-image-grid">
+                            {existingImages.map((src, index) => <img key={index} src={imageSource("blogs", src)}
+                                alt={`Current blog image ${index + 1}`} className="file-preview-image" />)}
+                        </div>}
                 </div>
                 <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
                     Update Blog

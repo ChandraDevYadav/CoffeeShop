@@ -1,9 +1,8 @@
-import React from "react";
 
 const blogPosts = [
   {
     id: 1,
-    image: "./inner_b1.jpg",
+    image: "/inner_b1.jpg",
     title: "Cras accumsan nulla nec lacus ultricies placerat.",
     description:
       "Curabitur sagittis libero tincidunt tempor finibus. Mauris at dignissim ligula, nec tristique orci.",
@@ -11,7 +10,7 @@ const blogPosts = [
   },
   {
     id: 2,
-    image: "./inner_b2.jpg",
+    image: "/inner_b2.jpg",
     title: "Dras accumsan nulla nec lacus ultricies placerat.",
     description:
       "Curabitur sagittis libero tincidunt tempor finibus. Mauris at dignissim ligula, nec tristique orci.",
@@ -19,7 +18,7 @@ const blogPosts = [
   },
   {
     id: 3,
-    image: "./inner_b3.jpg",
+    image: "/inner_b3.jpg",
     title: "Seas accumsan nulla nec lacus ultricies placerat.",
     description:
       "Curabitur sagittis libero tincidunt tempor finibus. Mauris at dignissim ligula, nec tristique orci.",
@@ -33,7 +32,7 @@ const Blog = () => {
     <div className="mb-24">
       <div className="px-6 md:px-12 mx-4 md:mx-16">
         <div className="flex justify-center items-center gap-3">
-          <img src="./cb.png" alt="" className="w-6 h-6" />
+          <img src="/cb.png" alt="" className="w-6 h-6" />
           <p className="text-[18px] md:text-[22px] font-semibold text-[#3f271e] font-caudex">
             OUR BLOG
           </p>
@@ -83,7 +82,7 @@ const Blog = () => {
       </div>
       <div className="relative">
         <img
-          src="./an-img-01.png"
+          src="/an-img-01.png"
           alt=""
           className="absolute animate-bounce bottom-[10rem] right-1 w-32 md:w-48"
         />

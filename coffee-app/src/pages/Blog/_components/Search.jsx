@@ -1,6 +1,3 @@
-import React from 'react';
-import { BsWordpress } from 'react-icons/bs';
-import { FaFacebookF, FaInstagram, FaLinkedin, FaTwitter, FaWordpress } from 'react-icons/fa';
 
 const Search = () => {
   return (
@@ -24,11 +21,11 @@ const Search = () => {
       <div className="bg-gray-100 shadow-lg py-8 sm:py-10 px-4 sm:px-6 mt-10">
         <p className="text-xl sm:text-2xl font-caudex font-semibold mb-4">Follow Us</p>
         <div className="flex gap-4">
-          <img src="./facebook.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
-          <img src="./instagram.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
-          <img src="./linkedin.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
-          <img src="./twitter.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
-          <img src="./youtube.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
+          <img src="/facebook.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
+          <img src="/instagram.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
+          <img src="/linkedin.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
+          <img src="/twitter.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
+          <img src="/youtube.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" />
         </div>
       </div>
 

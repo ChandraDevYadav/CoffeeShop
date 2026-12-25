@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom'; // 1. Import useNavigate
-import axios from 'axios';
+import { useEffect, useState } from 'react';
+import { api as axios } from "../../api/client.js";
+import PageIntro from "../../components/Public/PageIntro";
+import { FaCalendarCheck, FaClock, FaUsers } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 
 const BookTable = () => {
-  const navigate = useNavigate(); // 2. Initialize navigate
-
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,6 +12,29 @@ const BookTable = () => {
     date: '',
     guests: '',
   });
+  const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [rules, setRules] = useState(null);
+  const [day, setDay] = useState("");
+  const [slots, setSlots] = useState([]);
+  const [slotError, setSlotError] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    axios.get("/api/bookings/availability", { signal: controller.signal }).then(({ data }) => setRules(data))
+      .catch(() => { if (!controller.signal.aborted) setSlotError("Unable to load booking settings. Please reload."); });
+    return () => controller.abort();
+  }, []);
+  useEffect(() => {
+    if (!rules?.enabled || !day) return;
+    const controller = new AbortController();
+    axios.get("/api/bookings/availability", { params: { day }, signal: controller.signal })
+      .then(({ data }) => setSlots(data.slots))
+      .catch(() => { if (!controller.signal.aborted) setSlotError("Unable to load available times."); });
+    return () => controller.abort();
+  }, [rules, day]);
+  const minDateTime = new Date(
+    Date.now() - new Date().getTimezoneOffset() * 60000
+  ).toISOString().slice(0, 16);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -20,8 +43,13 @@ const BookTable = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage('');
+    setIsSubmitting(true);
     try {
-      await axios.post('http://localhost:5000/api/bookings', formData);
+      await axios.post('/api/bookings', {
+        ...formData,
+        date: rules?.enabled ? formData.date : new Date(formData.date).toISOString(),
+      });
       setFormData({
         name: '',
         email: '',
@@ -29,11 +57,12 @@ const BookTable = () => {
         date: '',
         guests: '',
       });
-      window.alert('Table booked successfully!'); // 3. Alert user
-      navigate('/all-booking'); // 4. Redirect after OK
+      setMessage('Your booking request has been received.');
+      setDay(""); setSlots([]);
     } catch (error) {
-      console.error('Error booking table:', error);
-      alert('Failed to book table.');
+      setMessage(error.response?.data?.message || error.response?.data?.error || 'Unable to submit your booking. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -41,20 +70,17 @@ const BookTable = () => {
 
   return (
     <div>
-      <div className="bg-[url('./bdrc-bg.jpg')] bg-cover bg-center flex items-center justify-center h-[400px]">
-        <div className='justify-center items-center'>
-          <div>
-            <h1 className='text-center text-7xl text-white font-semibold'>Book A Table</h1>
-            <div className='flex gap-3 justify-center items-center mt-8'>
-              <Link to='/' className='text-md font-bold text-white'>Home</Link>
-              <p className='text-md font-bold text-gray-300 border-l-2 pl-5'>Book A Table</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="min-h-screen flex items-center justify-center py-16 bg-[url('./bg.jpg')] bg-cover bg-center">
-        <div className="bg-white backdrop-blur-xl opacity-70 p-8 rounded-lg shadow-lg w-full max-w-2xl">
-          <h2 className="text-2xl font-semibold text-center mb-6 text-gray-800">Book A Table</h2>
+      <PageIntro eyebrow="Plan your visit" title="Book a table">Choose a date and tell us about your group.</PageIntro>
+      <div className="public-wrap public-section public-form-layout public-booking">
+        <aside className="public-info-card"><span className="public-icon"><FaCalendarCheck /></span>
+          <h2>Your café visit</h2><p>Send a reservation request for your preferred date and time.</p>
+        <div><FaClock /> {rules?.enabled ? `Times shown in ${rules.timeZone}` : "Choose your preferred time"}</div><div><FaUsers /> Tell us how many guests are coming</div>
+          {!sessionStorage.getItem("authToken") && <p><Link to="/login" className="text-link">Sign in</Link> to track your reservation in your account.</p>}
+        </aside>
+        <div className="public-form-card">
+          <p className="public-eyebrow">Reservation request</p>
+          <h2 className="mb-6">Guest details</h2>
+          {message && <p role="status" className="public-form-status">{message}</p>}
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
               <label htmlFor="name" className="block text-gray-700 mb-2">
@@ -104,7 +130,23 @@ const BookTable = () => {
               />
             </div>
 
-            <div className="mb-4">
+            {rules?.enabled ? <div className="mb-4 space-y-2">
+              <label className="block">Café date
+                <input className="w-full border rounded-lg p-2" type="date" required value={day}
+                  onChange={(event) => { setDay(event.target.value); setSlots([]); setSlotError("");
+                    setFormData(previous => ({ ...previous, date: "" })); }} />
+              </label>
+              <label className="block">Available time
+                <select className="w-full border rounded-lg p-2" required name="date" value={formData.date} onChange={handleChange}>
+                  <option value="">Choose a time</option>
+                  {slots.filter(slot => slot.remaining > 0).map(slot => <option key={slot.date} value={slot.date}>
+                    {new Intl.DateTimeFormat(undefined, { timeZone: rules.timeZone, hour: "numeric", minute: "2-digit" }).format(new Date(slot.date))}
+                    { ` · ${slot.remaining} places` }
+                  </option>)}
+                </select>
+              </label>
+              {day && slots.length === 0 && <p>No times available for this date, or times are loading.</p>}
+            </div> : <div className="mb-4">
               <label htmlFor="date" className="block text-gray-700 mb-2">
                 Date
               </label>
@@ -112,12 +154,13 @@ const BookTable = () => {
                 type="datetime-local"
                 id="date"
                 name="date"
+                min={minDateTime}
                 value={formData.date}
                 onChange={handleChange}
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500"
                 required
               />
-            </div>
+            </div>}
 
             <div className="mb-6">
               <label htmlFor="guests" className="block text-gray-700 mb-2">
@@ -127,6 +170,9 @@ const BookTable = () => {
                 type="number"
                 id="guests"
                 name="guests"
+                min="1"
+                max={rules?.maxPartySize || 100}
+                step="1"
                 value={formData.guests}
                 onChange={handleChange}
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500"
@@ -137,10 +183,12 @@ const BookTable = () => {
 
             <button
               type="submit"
-              className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition-colors duration-300"
+              disabled={isSubmitting || !rules}
+              className="public-button"
             >
-              Book Table
+              {isSubmitting ? 'Submitting...' : 'Book Table'}
             </button>
+            {slotError && <p role="alert">{slotError}</p>}
           </form>
         </div>
       </div>

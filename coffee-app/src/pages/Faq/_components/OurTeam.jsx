@@ -42,11 +42,11 @@ const swiperData = [
   },
 ];
 
-export default () => {
+const OurTeam = () => {
   return (
     <div className="px-4 md:px-0">
       <div className="flex justify-center items-center gap-3">
-        <img src="./cb.png" alt="" className="w-6 h-6" />
+        <img src="/cb.png" alt="" className="w-6 h-6" />
         <p className="text-[22px] font-semibold text-[#3f271e] font-caudex">
           OUR TEAM
         </p>
@@ -138,3 +138,5 @@ export default () => {
     </div>
   );
 };
+
+export default OurTeam;

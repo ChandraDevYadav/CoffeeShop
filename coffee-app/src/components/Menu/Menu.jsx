@@ -1,18 +1,17 @@
-import React from 'react';
 
 const teaList = [
-  { id: 1, name: 'Coffee Latte', description: 'Espresso and Light Layer of Crema', price: 220, img: './img1.jpg' },
-  { id: 2, name: 'Coffe Americano', description: 'Espresso and Light Layer of Crema', price: 250, img: './img2.jpg' },
-  { id: 3, name: 'Macchiato', description: 'Espresso and Light Layer of Crema', price: 150, img: './img3.jpg' },
-  { id: 4, name: 'Coffe Mocha', description: 'Espresso and Light Layer of Crema', price: 200, img: './img4.jpg' },
-  { id: 5, name: 'Cappuccino', description: 'Espresso and Light Layer of Crema', price: 250, img: './img5.jpg' },
-  { id: 6, name: 'Iced Coffe', description: 'Espresso and Light Layer of Crema', price: 120, img: './img6.jpg' },
-  { id: 7, name: 'Chocolate Mocha', description: 'Espresso and Light Layer of Crema', price: 220, img: './img7.jpg' },
-  { id: 8, name: 'Vanilla Latte', description: 'Espresso and Light Layer of Crema', price: 210, img: './img8.jpg' },
-  { id: 9, name: 'Iced Latte', description: 'Espresso and Light Layer of Crema', price: 180, img: './img2.jpg' },
-  { id: 10, name: 'Espresso', description: 'Espresso and Light Layer of Crema', price: 160, img: './img1.jpg' },
-  { id: 11, name: 'Caramel Latte', description: 'Espresso and Light Layer of Crema', price: 250, img: './img7 (1).jpg' },
-  { id: 12, name: 'Cortado', description: 'Espresso and Light Layer of Crema', price: 200, img: './img5 (1).jpg' },
+  { id: 1, name: 'Coffee Latte', description: 'Espresso and Light Layer of Crema', price: 220, img: '/img1.jpg' },
+  { id: 2, name: 'Coffe Americano', description: 'Espresso and Light Layer of Crema', price: 250, img: '/img2.jpg' },
+  { id: 3, name: 'Macchiato', description: 'Espresso and Light Layer of Crema', price: 150, img: '/img3.jpg' },
+  { id: 4, name: 'Coffe Mocha', description: 'Espresso and Light Layer of Crema', price: 200, img: '/img4.jpg' },
+  { id: 5, name: 'Cappuccino', description: 'Espresso and Light Layer of Crema', price: 250, img: '/img5.jpg' },
+  { id: 6, name: 'Iced Coffe', description: 'Espresso and Light Layer of Crema', price: 120, img: '/img6.jpg' },
+  { id: 7, name: 'Chocolate Mocha', description: 'Espresso and Light Layer of Crema', price: 220, img: '/img7.jpg' },
+  { id: 8, name: 'Vanilla Latte', description: 'Espresso and Light Layer of Crema', price: 210, img: '/img8.jpg' },
+  { id: 9, name: 'Iced Latte', description: 'Espresso and Light Layer of Crema', price: 180, img: '/img2.jpg' },
+  { id: 10, name: 'Espresso', description: 'Espresso and Light Layer of Crema', price: 160, img: '/img1.jpg' },
+  { id: 11, name: 'Caramel Latte', description: 'Espresso and Light Layer of Crema', price: 250, img: '/img7 (1).jpg' },
+  { id: 12, name: 'Cortado', description: 'Espresso and Light Layer of Crema', price: 200, img: '/img5 (1).jpg' },
 ];
 
 const Menu = () => {
@@ -20,7 +19,7 @@ const Menu = () => {
     <div className='mx-4 md:mx-12 pb-12'>
       <div className='mt-36 md:mt-48'>
         <div className="flex justify-center items-center gap-3">
-          <img src="./cb.png" alt="" className="w-6 h-6" />
+          <img src="/cb.png" alt="" className="w-6 h-6" />
           <p className="text-[18px] md:text-[22px] text-[#3f271e] font-semibold font-caudex">OUR FEATURES</p>
         </div>
         <div className="text-center mb-4">
@@ -56,7 +55,7 @@ const Menu = () => {
         ))}
       </div>
       <div className="relative">
-        <img src="./an-img-04.png" alt="" className="hidden md:block absolute animate-bounce bottom-[16rem] md:bottom-[28rem] left-[20rem] md:left-[78rem]" />
+        <img src="/an-img-04.png" alt="" className="hidden md:block absolute animate-bounce bottom-[16rem] md:bottom-[28rem] left-[20rem] md:left-[78rem]" />
       </div>
       <div className='flex justify-center items-center mt-12'>
         <button className='bg-[#3f271e] text-white px-6 md:px-8 py-3 rounded-md'>DISCOVER MORE</button>

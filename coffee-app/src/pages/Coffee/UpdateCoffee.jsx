@@ -1,5 +1,5 @@
 // src/pages/UpdateCoffee.jsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import CoffeeForm from "../../components/CoffeeForm";
 import { updateCoffee, getCoffeeById } from "../../api/coffeeApi";

@@ -1,6 +1,4 @@
-import React from "react";
 import { FaEye, FaRegCalendarAlt, FaRegComments } from "react-icons/fa";
-import { FaMessage } from "react-icons/fa6";
 
 const MainComp = () => {
   return (
@@ -68,7 +66,7 @@ const MainComp = () => {
         error sit voluptatem accusantium.
       </p>
       <div>
-        <img src="./inner_b3.jpg" alt="" className="w-full h-auto md:h-[400px]" />
+        <img src="/inner_b3.jpg" alt="" className="w-full h-auto md:h-[400px]" />
         <p className="my-12 text-gray-600 pr-0 md:pr-4 text-sm md:text-md">
           Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
@@ -91,7 +89,7 @@ const MainComp = () => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         <div className="md:col-span-2">
-          <img src="./inner_b1.jpg" alt="" className="w-full h-auto md:h-[320px] mt-2" />
+          <img src="/inner_b1.jpg" alt="" className="w-full h-auto md:h-[320px] mt-2" />
         </div>
         <div className="md:col-span-3">
           <p className="text-gray-600 pr-0 md:pr-8 text-sm md:text-md">

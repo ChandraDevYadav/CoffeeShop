@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate
-import axios from 'axios';
+import { useState } from "react";
+import { api as axios } from "../../api/client.js";
 
 const ContactUs = () => {
 
-  const navigate = useNavigate(); // 2. Initialize navigate
-
+  const [status, setStatus] = useState("");
+  const [pending, setPending] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -21,8 +20,10 @@ const ContactUs = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setPending(true);
+    setStatus("");
     try {
-      await axios.post('http://localhost:5000/api/bookings', formData);
+      await axios.post('/api/bookings', { ...formData, date: new Date(formData.date).toISOString() });
       setFormData({
         name: '',
         email: '',
@@ -30,11 +31,11 @@ const ContactUs = () => {
         date: '',
         guests: '',
       });
-      window.alert('Table booked successfully!'); // 3. Alert user
-      navigate('/all-booking'); // 4. Redirect after OK
+      setStatus("Your booking request has been received.");
     } catch (error) {
-      console.error('Error booking table:', error);
-      alert('Failed to book table.');
+      setStatus(error.response?.data?.error || "Unable to submit your booking.");
+    } finally {
+      setPending(false);
     }
   };
 
@@ -43,12 +44,13 @@ const ContactUs = () => {
       <div className='grid grid-cols-2 md:grid-cols-2 mx-4 md:mx-28 '>
         <div className='bg-[#3f271e] p-6 md:p-10 col-span-2 md:col-span-1'>
           <div className='flex items-center gap-3'>
-            <img src="./coffee-bean (1).png" alt="" className='w-7 h-7' />
+            <img src="/coffee-bean (1).png" alt="" className='w-7 h-7' />
             <p className='text-2xl font-bold font-caudex text-white'>CONTACT US</p>
           </div>
           <h1 className='text-3xl md:text-5xl my-5 font-caudex font-bold text-white'>Book Your Table Now!</h1>
           <div className="px-4">
             <form onSubmit={handleSubmit}>
+              {status && <p role="status" className="text-white mb-3">{status}</p>}
 
               <div className="w-full">
                 <label htmlFor="email" className="block text-gray-200 font-medium mb-2">
@@ -73,6 +75,8 @@ const ContactUs = () => {
                   </label>
                   <input
                     type="number"
+                    min="1"
+                    step="1"
                     id="guests"
                     name="guests"
                     value={formData.guests}
@@ -134,6 +138,7 @@ const ContactUs = () => {
 
               <button
                 type="submit"
+                disabled={pending}
                 className="w-full bg-indigo-600 text-white py-2 mt-4 font-medium text-lg rounded-lg hover:bg-indigo-700 transition-colors duration-300"
               >
                 Book Table
@@ -142,11 +147,11 @@ const ContactUs = () => {
           </div>
         </div>
         <div className='col-span-2 md:col-span-1'>
-          <img src="./booking-img.png" alt="" className='w-full h-auto' />
+          <img src="/booking-img.png" alt="" className='w-full h-auto' />
         </div>
       </div>
       <div className='relative'>
-        <img src="./booking-img-2.png" alt="" className='absolute -bottom-24 md:-bottom-16 left-[1rem] md:left-[2rem]' />
+        <img src="/booking-img-2.png" alt="" className='absolute -bottom-24 md:-bottom-16 left-[1rem] md:left-[2rem]' />
       </div>
     </div>
   );

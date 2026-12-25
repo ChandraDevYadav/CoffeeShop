@@ -1,12 +1,7 @@
-// src/api/coffeeApi.js
-import axios from "axios";
+import { api } from "./client";
 
-const API = axios.create({
-  baseURL: "http://localhost:5000/api/coffees",
-});
-
-export const getCoffees = () => API.get("/");
-export const createCoffee = (formData) => API.post("/", formData);
-export const updateCoffee = (id, formData) => API.put(`/${id}`, formData);
-export const deleteCoffee = (id) => API.delete(`/${id}`);
-export const getCoffeeById = (id) => API.get(`/${id}`); // ✅ Add this line
+export const getCoffees = () => api.get("/api/coffees");
+export const createCoffee = (data) => api.post("/api/coffees", data);
+export const updateCoffee = (id, data) => api.put(`/api/coffees/${id}`, data);
+export const deleteCoffee = (id) => api.delete(`/api/coffees/${id}`);
+export const getCoffeeById = (id) => api.get(`/api/coffees/${id}`);

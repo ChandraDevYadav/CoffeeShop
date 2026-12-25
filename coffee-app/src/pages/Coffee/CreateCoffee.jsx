@@ -1,5 +1,4 @@
 // src/pages/CreateCoffee.jsx
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import CoffeeForm from "../../components/CoffeeForm";
 import { createCoffee } from "../../api/coffeeApi";
